@@ -15,6 +15,14 @@ downloaded data, which is saved next to the report (`fred_raw.csv`).
 > **Not financial advice.** This is an arithmetic exercise on published series under pure status-quo inertia.
 > It is not a Treasury, Federal Reserve, or CBO product and is not investment, budget, or policy advice.
 
+## Video walkthrough
+
+A 5.5-minute narrated explainer of the model, what the November 30, 2026 run's figures mean, and the case for action.
+
+- [Watch the video on GitHub](https://github.com/hplendl/plendl-hourglass-model/blob/main/docs/video/Hourglass_Explainer.mp4)
+- [MP3](docs/video/Hourglass_Explainer.mp3)
+- [Transcript](docs/video/transcript.md)
+
 ## Run it
 
 ```bash

@@ -4,7 +4,7 @@ from dataclasses import replace
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from . import fred, __version__
-from .data import build_history, context
+from .data import build_history, context, purchasing_power
 from .model import Trend, run, paradigm_shift, ols, first_cross
 from .report import write_pdf
 
@@ -73,6 +73,21 @@ def main(argv=None):
     nr = [(dt.date.fromisoformat(d), v) for d, v in C["nipa_ratio"] if d >= f"{Y[0]}"]
     a2.plot(*zip(*nr), color="#b03a2e"); a2.set_title("NIPA interest payments / federal current receipts, %"); a2.grid(alpha=.3)
     fig.tight_layout(); fig.savefig(ch2); plt.close(fig)
+    # --- display only: dollar purchasing power next to debt and interest (no effect on the model)
+    PP = purchasing_power(raw, Y[0])
+    ch3 = os.path.join(a.out, "chart_debt_purchasing_power.png")
+    fig, ax = plt.subplots(figsize=(12, 6.5), dpi=120)
+    xs = [dt.date(y, 9, 30) for y in Y]
+    ax.plot(xs, [H["DEBT"][y] for y in Y], color="#1f2a44", lw=2.2, marker="o", ms=3, label="Total public debt, fiscal-year end, $T (Debt to the Penny)")
+    ax.plot(xs, [H["NI"][y] * 10 for y in Y], color="#b03a2e", lw=1.8, marker="s", ms=3, label="Net interest, fiscal year, $T x 10 (FYOINT)")
+    ax.set_ylabel("$ trillions (interest shown x 10)"); ax.grid(alpha=.3)
+    ax2 = ax.twinx()
+    ax2.plot([dt.date.fromisoformat(d) for d, _ in PP], [c for _, c in PP], color="#2e7d32", lw=1.8, label=f"Purchasing power of a {Y[0]} dollar, cents (CPI-U, right axis)")
+    ax2.set_ylabel(f"Cents per {Y[0]} dollar"); ax2.set_ylim(0, 105)
+    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels(); ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8.5)
+    ax.set_title(f"Debt, interest and the purchasing power of a {Y[0]} dollar, FY{Y[0]}-{PP[-1][0][:7]}")
+    fig.text(0.5, 0.01, f"Purchasing power = CPI-U({Y[0]} average) / CPI-U(month), BLS via FRED CPIAUCSL. Display only; not a model input.", ha="center", fontsize=9, style="italic")
+    fig.subplots_adjust(bottom=0.1); fig.savefig(ch3); plt.close(fig)
     # --- markdown
     def fmt(s): return f"{s['month']:%B %Y} (I/R {s['q']:.1f}%)" if s else f"None through {end:%B %Y}"
     md = [f"# Plendl Hourglass Model - FRED edition, run {today:%d %B %Y}", "",
@@ -85,7 +100,9 @@ def main(argv=None):
           f"- FY{L} interest-to-revenue (I/R): {H['IR'][L]:.1f}%; effective rate r0: {r0:.3f}%",
           f"- Currency in circulation: ${C['currcir_last'][1]/1000:.3f} T ({C['currcir_last'][0]}), {C['currcir_yoy']:+.1f}% year on year",
           f"- Observed NIPA interest / receipts ({C['nipa_last'][0]}): {C['nipa_last'][1]/C['nipa_last'][2]*100:.1f}% "
-          f"(${C['nipa_last'][1]/1000:.3f} T / ${C['nipa_last'][2]/1000:.3f} T SAAR)", ""]
+          f"(${C['nipa_last'][1]/1000:.3f} T / ${C['nipa_last'][2]/1000:.3f} T SAAR)",
+          f"- Purchasing power of a {Y[0]} dollar: {PP[-1][1]:.1f} cents ({PP[-1][0][:7]}, CPI-U, BLS via FRED CPIAUCSL, retrieved {today.isoformat()}; display only)", "",
+          "![Debt and purchasing power](chart_debt_purchasing_power.png)", ""]
     md += ["## Calculated paradigm-shift point", "", "| Case | Paradigm-shift point | First month I/R >= 30% | First month I/R >= 40% |", "| --- | --- | --- | --- |"]
     for k in keys:
         c30, c40 = first_cross(R[k], 30), first_cross(R[k], 40)
@@ -116,10 +133,10 @@ def main(argv=None):
            f"- Treasury Debt to the Penny (total public debt outstanding, daily, $) - {fred.DTP_URL}"]
     open(os.path.join(a.out, "report.md"), "w").write("\n".join(md) + "\n")
     summary = dict(run_date=today.isoformat(), D0=H["D0"], D0_date=H["D0_date"], last_fy=L, receipts=H["REC"][L], net_interest=H["NI"][L],
-                   IR=H["IR"][L], r0=r0, gR=gR, dr=dr, drC=drC, bS=bS, s0=s0, currcir=C["currcir_last"],
+                   IR=H["IR"][L], r0=r0, gR=gR, dr=dr, drC=drC, bS=bS, s0=s0, currcir=C["currcir_last"], purchasing_power_cents=[PP[-1][0], PP[-1][1]],
                    shift={k: (S[k]["month"].isoformat(), S[k]["q"]) if S[k] else None for k in keys})
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w"), indent=2, default=str)
-    write_pdf(os.path.join(a.out, "Plendl_Hourglass_Model_report.pdf"), md, yearly, hist, [ch1, ch2])
+    write_pdf(os.path.join(a.out, "Plendl_Hourglass_Model_report.pdf"), md, yearly, hist, [ch1, ch2, ch3])
     print(json.dumps(summary, indent=2, default=str))
 
 if __name__ == "__main__":

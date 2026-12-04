@@ -1,7 +1,7 @@
 {
-  "run_date": "2026-12-01",
-  "D0": 40.82287531952159,
-  "D0_date": "2026-11-27",
+  "run_date": "2026-12-04",
+  "D0": 40.80929587088548,
+  "D0_date": "2026-12-03",
   "last_fy": 2026,
   "receipts": 5.40332675896081,
   "net_interest": 1.35995325341684,
@@ -16,12 +16,16 @@
     "2025-10-01",
     2415.653
   ],
+  "purchasing_power_cents": [
+    "2026-10-01",
+    51.02338141576488
+  ],
   "shift": {
     "Case A: all trend lines fitted 2000-2026": null,
     "Case B: rate held at FY2026 level (dr = 0)": null,
     "Case C: rate slope fitted 2021-2026 only (+0.303 pp/yr)": [
       "2032-01-01",
-      42.534602077883676
+      42.52171752583231
     ]
   }
 }

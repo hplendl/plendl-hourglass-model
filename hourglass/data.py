@@ -54,3 +54,11 @@ def context(raw):
     return dict(currcir=cur, currcir_last=cur[-1], currcir_yoy=yoy,
                 nipa_ratio=[(d, nipa_i[d] / nipa_r[d] * 100) for d in qs],
                 nipa_last=(qs[-1], nipa_i[qs[-1]], nipa_r[qs[-1]]))
+
+def purchasing_power(raw, base_year=2000):
+    """Display only (not a model input): value of a base-year dollar in cents, 100 * CPI(base-year average) / CPI(month).
+    CPI-U all items, BLS, via FRED CPIAUCSL. Returns list of (date, cents) from the base year on."""
+    cpi = raw["CPIAUCSL"]
+    base = [v for d, v in cpi if d.startswith(str(base_year))]
+    b = sum(base) / len(base)
+    return [(d, 100 * b / v) for d, v in cpi if d >= f"{base_year}-01-01"]

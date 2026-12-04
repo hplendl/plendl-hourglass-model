@@ -50,6 +50,8 @@ No API key is needed (it uses FRED's public `fredgraph.csv` download). If you ha
 | [MTSO133FMS](https://fred.stlouisfed.org/series/MTSO133FMS) | Monthly Treasury Statement outlays | $M | Newest fiscal year outlays (actual, 12-month sum) |
 | [A091RC1Q027SBEA](https://fred.stlouisfed.org/series/A091RC1Q027SBEA) | Federal interest payments (NIPA), quarterly SAAR | $B | Observed check; growth factor for the newest year's interest estimate |
 | [FGRECPT](https://fred.stlouisfed.org/series/FGRECPT) | Federal current receipts (NIPA), quarterly SAAR | $B | Observed interest/receipts check |
+| [CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) | CPI-U all items, US city average (BLS), monthly, SA | index | Display only: purchasing power of a 2000 dollar = 100 x CPI(2000 avg) / CPI(month), in cents, charted next to debt and interest (`chart_debt_purchasing_power.png`). Not a model input. Source: [BLS CPI](https://www.bls.gov/cpi/) |
+| [CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) | CPI-U all items, US city average (BLS), monthly, seasonally adjusted | index 1982-84=100 | Display only: purchasing power of a 2000 dollar = 100 x CPI(2000 average) / CPI(month), in cents, charted next to debt and interest (`chart_debt_purchasing_power.png`). Not a model input. Source: [BLS CPI](https://www.bls.gov/cpi/) via FRED; retrieval date is printed in each report. |
 | [CURRCIR](https://fred.stlouisfed.org/series/CURRCIR) | Currency in circulation | $B | Context (reported, not a recurrence input) |
 
 ## The math

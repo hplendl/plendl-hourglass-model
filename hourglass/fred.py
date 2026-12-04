@@ -18,6 +18,7 @@ SERIES = {
     "A091RC1Q027SBEA": ("Federal government current expenditures: Interest payments", "billions $ SAAR", "quarterly"),
     "FGRECPT": ("Federal government current receipts", "billions $ SAAR", "quarterly"),
     "CURRCIR": ("Currency in Circulation", "billions $", "monthly"),
+    "CPIAUCSL": ("CPI-U, all items, US city average (BLS), seasonally adjusted (display only)", "index 1982-84=100", "monthly"),
 }
 
 def _get(url, tries=4):

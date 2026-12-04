@@ -1,16 +1,19 @@
-# Plendl Hourglass Model - FRED edition, run 01 December 2026
+# Plendl Hourglass Model - FRED edition, run 04 December 2026
 
-Model version 1.0.0. Data: FRED (Federal Reserve Bank of St. Louis), downloaded 2026-12-01. Trend lines fitted over FY2000-FY2026. Projection starts 01 October 2026, monthly, 40 years.
+Model version 1.0.0. Data: FRED (Federal Reserve Bank of St. Louis), downloaded 2026-12-04. Trend lines fitted over FY2000-FY2026. Projection starts 01 October 2026, monthly, 40 years.
 
 Not a Treasury, Federal Reserve, or CBO product. Not financial, investment, budget, or policy advice.
 
 ## Headline
 
-- Starting debt D0: $40.823 T (Treasury Debt to the Penny, 2026-11-27); FY2026 year-end debt $40.172 T
+- Starting debt D0: $40.809 T (Treasury Debt to the Penny, 2026-12-03); FY2026 year-end debt $40.172 T
 - FY2026 receipts: $5.403 T; net interest: $1.360 T; primary deficit: $+0.633 T
 - FY2026 interest-to-revenue (I/R): 25.2%; effective rate r0: 3.496%
 - Currency in circulation: $2.416 T (2025-10-01), +2.6% year on year
 - Observed NIPA interest / receipts (2026-07-01): 21.8% ($1.329 T / $6.097 T SAAR)
+- Purchasing power of a 2000 dollar: 51.0 cents (2026-10, CPI-U, BLS via FRED CPIAUCSL, retrieved 2026-12-04; display only)
+
+![Debt and purchasing power](chart_debt_purchasing_power.png)
 
 ## Calculated paradigm-shift point
 
@@ -35,27 +38,27 @@ Test: g_q(t) = 12 ln(q_t+1/q_t) and a(t) = g_q(t) - g_q(t-1). The paradigm-shift
 
 | Point | Debt $T | Interest $T | Revenue $T | Primary deficit $T | Rate % | I/R A % | I/R B % | I/R C % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Oct 2026 | 40.82 | 1.43 | 5.40 | +0.63 | 3.50 | 26.4 | 26.4 | 26.4 |
-| Oct 2027 | 42.95 | 1.50 | 5.63 | +0.71 | 3.49 | 26.7 | 26.7 | 29.0 |
-| Oct 2028 | 45.24 | 1.58 | 5.87 | +0.80 | 3.49 | 26.9 | 27.0 | 31.8 |
-| Oct 2029 | 47.70 | 1.67 | 6.11 | +0.89 | 3.49 | 27.2 | 27.3 | 34.8 |
-| Oct 2030 | 50.34 | 1.76 | 6.37 | +0.99 | 3.49 | 27.6 | 27.6 | 38.1 |
-| Oct 2031 | 53.17 | 1.86 | 6.64 | +1.09 | 3.49 | 27.9 | 28.0 | 41.6 |
-| Oct 2032 | 56.21 | 1.96 | 6.92 | +1.20 | 3.49 | 28.3 | 28.4 | 45.5 |
-| Oct 2033 | 59.48 | 2.07 | 7.21 | +1.32 | 3.49 | 28.8 | 28.8 | 49.7 |
-| Oct 2034 | 62.98 | 2.20 | 7.51 | +1.44 | 3.49 | 29.2 | 29.3 | 54.3 |
-| Oct 2035 | 66.74 | 2.33 | 7.83 | +1.58 | 3.49 | 29.7 | 29.8 | 59.5 |
-| Oct 2036 | 70.77 | 2.47 | 8.16 | +1.72 | 3.48 | 30.2 | 30.3 | 65.1 |
-| Oct 2037 | 75.10 | 2.62 | 8.50 | +1.87 | 3.48 | 30.8 | 30.9 | 71.4 |
-| Oct 2038 | 79.73 | 2.78 | 8.86 | +2.03 | 3.48 | 31.3 | 31.5 | 78.3 |
-| Oct 2039 | 84.70 | 2.95 | 9.23 | +2.21 | 3.48 | 31.9 | 32.1 | 86.0 |
-| Oct 2040 | 90.02 | 3.13 | 9.62 | +2.39 | 3.48 | 32.6 | 32.7 | 94.5 |
-| Oct 2041 | 95.72 | 3.33 | 10.02 | +2.58 | 3.48 | 33.2 | 33.4 | 104.0 |
-| Oct 2042 | 101.82 | 3.54 | 10.44 | +2.79 | 3.48 | 33.9 | 34.1 | 114.6 |
-| Oct 2043 | 108.36 | 3.77 | 10.88 | +3.01 | 3.48 | 34.6 | 34.9 | 126.4 |
-| Oct 2044 | 115.35 | 4.01 | 11.34 | +3.24 | 3.48 | 35.3 | 35.6 | 139.6 |
-| Oct 2045 | 122.83 | 4.27 | 11.82 | +3.49 | 3.47 | 36.1 | 36.4 | 154.3 |
-| Oct 2046 | 130.84 | 4.54 | 12.31 | +3.75 | 3.47 | 36.9 | 37.2 | 170.9 |
+| Oct 2026 | 40.81 | 1.43 | 5.40 | +0.63 | 3.50 | 26.4 | 26.4 | 26.4 |
+| Oct 2027 | 42.94 | 1.50 | 5.63 | +0.71 | 3.49 | 26.6 | 26.7 | 29.0 |
+| Oct 2028 | 45.22 | 1.58 | 5.87 | +0.80 | 3.49 | 26.9 | 26.9 | 31.8 |
+| Oct 2029 | 47.68 | 1.67 | 6.11 | +0.89 | 3.49 | 27.2 | 27.3 | 34.8 |
+| Oct 2030 | 50.32 | 1.76 | 6.37 | +0.99 | 3.49 | 27.6 | 27.6 | 38.1 |
+| Oct 2031 | 53.15 | 1.86 | 6.64 | +1.09 | 3.49 | 27.9 | 28.0 | 41.6 |
+| Oct 2032 | 56.19 | 1.96 | 6.92 | +1.20 | 3.49 | 28.3 | 28.4 | 45.5 |
+| Oct 2033 | 59.46 | 2.07 | 7.21 | +1.32 | 3.49 | 28.8 | 28.8 | 49.7 |
+| Oct 2034 | 62.96 | 2.20 | 7.51 | +1.44 | 3.49 | 29.2 | 29.3 | 54.3 |
+| Oct 2035 | 66.72 | 2.33 | 7.83 | +1.58 | 3.49 | 29.7 | 29.8 | 59.5 |
+| Oct 2036 | 70.75 | 2.47 | 8.16 | +1.72 | 3.48 | 30.2 | 30.3 | 65.1 |
+| Oct 2037 | 75.08 | 2.61 | 8.50 | +1.87 | 3.48 | 30.8 | 30.9 | 71.3 |
+| Oct 2038 | 79.71 | 2.78 | 8.86 | +2.03 | 3.48 | 31.3 | 31.5 | 78.3 |
+| Oct 2039 | 84.68 | 2.95 | 9.23 | +2.21 | 3.48 | 31.9 | 32.1 | 85.9 |
+| Oct 2040 | 90.00 | 3.13 | 9.62 | +2.39 | 3.48 | 32.6 | 32.7 | 94.5 |
+| Oct 2041 | 95.70 | 3.33 | 10.02 | +2.58 | 3.48 | 33.2 | 33.4 | 104.0 |
+| Oct 2042 | 101.80 | 3.54 | 10.44 | +2.79 | 3.48 | 33.9 | 34.1 | 114.6 |
+| Oct 2043 | 108.33 | 3.77 | 10.88 | +3.01 | 3.48 | 34.6 | 34.8 | 126.4 |
+| Oct 2044 | 115.33 | 4.01 | 11.34 | +3.24 | 3.48 | 35.3 | 35.6 | 139.5 |
+| Oct 2045 | 122.81 | 4.27 | 11.82 | +3.49 | 3.47 | 36.1 | 36.4 | 154.3 |
+| Oct 2046 | 130.81 | 4.54 | 12.31 | +3.75 | 3.47 | 36.9 | 37.2 | 170.9 |
 
 ## Historic data (FRED)
 
@@ -89,7 +92,7 @@ Test: g_q(t) = 12 ln(q_t+1/q_t) and a(t) = g_q(t) - g_q(t-1). The paradigm-shift
 | 2025 | 5.235 | 7.010 | 1.216 | +0.560 | 37.64 | 3.326 | 23.2 |
 | 2026 | 5.403 | 7.396 | 1.360 | +0.633 | 40.17 | 3.496 | 25.2 |
 
-Note: Debt (all years) = Treasury Debt to the Penny at fiscal-year end; FY2026: $40.172 T (2026-09-30). Starting debt D0 = latest Debt to the Penny, $40.823 T (2026-11-27). For reference, FRED GFDEBTN latest = $39.462 T (2026-04-01, quarter start date) and FYGFD FY2025 = $37.375 T (OMB concept).
+Note: Debt (all years) = Treasury Debt to the Penny at fiscal-year end; FY2026: $40.172 T (2026-09-30). Starting debt D0 = latest Debt to the Penny, $40.809 T (2026-12-03). For reference, FRED GFDEBTN latest = $39.462 T (2026-04-01, quarter start date) and FYGFD FY2025 = $37.375 T (OMB concept).
 
 ![I/R chart](chart_interest_to_revenue.png)
 
@@ -107,4 +110,5 @@ Note: Debt (all years) = Treasury Debt to the Penny at fiscal-year end; FY2026: 
 - `A091RC1Q027SBEA`: Federal government current expenditures: Interest payments (billions $ SAAR, quarterly) - https://fred.stlouisfed.org/series/A091RC1Q027SBEA
 - `FGRECPT`: Federal government current receipts (billions $ SAAR, quarterly) - https://fred.stlouisfed.org/series/FGRECPT
 - `CURRCIR`: Currency in Circulation (billions $, monthly) - https://fred.stlouisfed.org/series/CURRCIR
+- `CPIAUCSL`: CPI-U, all items, US city average (BLS), seasonally adjusted (display only) (index 1982-84=100, monthly) - https://fred.stlouisfed.org/series/CPIAUCSL
 - Treasury Debt to the Penny (total public debt outstanding, daily, $) - https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny

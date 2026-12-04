@@ -80,6 +80,23 @@ Cases: **A** all trends fitted over the full window; **B** rate held flat; **C**
 every remaining month of the 40-year horizon has `g_q > 0` and `a > 0`: interest growth outruns revenue growth and the
 gap itself keeps widening. 25/30/40% lines are reference only.
 
+## Sensitivity and validation checks (not headline cases)
+
+`python -m hourglass.sensitivity --out outputs/sensitivity` (add `--refresh` to re-download the cached public inputs in `data/sensitivity/`).
+Cases A, B and C, their equal weighting and the paradigm-shift test are not changed by these checks. Output:
+[outputs/sensitivity/sensitivity_report.md](outputs/sensitivity/sensitivity_report.md).
+
+- **Method note: the revenue series includes Fed remittances.** Receipts (FRED `FYFR`, and MTS total receipts for the newest year) are total
+  federal receipts. Fed deposits of earnings are a line inside them (OMB Historical Table 2.5, Miscellaneous Receipts; MTS Table 4 line 805), so the
+  FY2000-FY2026 receipts trend contains the high-remittance years (FY2010-FY2022) and the near-zero years since FY2023. In the main cases they stay
+  inside `R` and grow with it (FY2026: $10.5 B, 0.19% of receipts).
+- **Fed remittance resumption (sensitivity).** The remittance part of revenue follows a sourced path instead: CBO Feb 2026 baseline (Table 4-3), OMB FY2027 Budget
+  (Table 2.5, to FY2031), and a stated upper-bound assumption. The difference `d` is added to revenue and subtracted from the primary deficit (outlays unchanged), then
+  the same recurrence and paradigm-shift test run. The report shows the shift month, I/R levels and the 30/40% reference crossings against each main case,
+  and a fragility table (Case C's shift margin is very small, so its month moves by several months under small revenue changes).
+- **Effective-rate catch-up check (validation).** Compares each case's rate path with the rate implied by repricing marketable debt at the current Treasury par
+  curve over the average maturity (Treasury Bulletin FD-5), converted to the model's total-debt basis, with a CUSIP-level maturity-ladder cross-check (MSPD Table III).
+
 ## Approximations and known differences
 
 - **Newest fiscal year.** Until FRED's annual series post it, receipts and outlays are the sum of the 12 monthly

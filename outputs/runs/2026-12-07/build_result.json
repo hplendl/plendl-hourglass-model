@@ -1,0 +1,75 @@
+{
+ "run_date": "2026-12-07",
+ "tag": "Predictive_Hourglass_2026-12-07",
+ "dtp_date": "2026-12-04",
+ "D0": 40.8076952255505,
+ "r0": 2.703411820747913,
+ "fits": {
+  "gR": 0.042063624529416366,
+  "r2R": 0.9168285369627975,
+  "gD": 0.08072437258323495,
+  "r2D": 0.9912649356808111,
+  "gN": 0.05987966450394744,
+  "r2N": 0.7208184216967077,
+  "dr": -0.08852649572649658,
+  "r2r": 0.3381417989087542,
+  "aS": -24.377378119563563,
+  "bS": 0.012203386879341326,
+  "r2S": 0.1741114215527676,
+  "s2026_fit": 0.3466836979819625,
+  "s2026_act": 0.17410001227137217,
+  "prim_sd": 0.7098715123803524,
+  "prim_min": -0.45918999999999993,
+  "prim_max": 2.7501829999999994,
+  "n_surplus": 4.0
+ },
+ "dr21": 0.42434285714285636,
+ "cases": {
+  "Case A: all trend lines fitted 2000-2026": {
+   "shift": null,
+   "shift_q": null,
+   "q2030": 18.44533394949785,
+   "q2035": 15.841308837262991,
+   "q2045": 9.592751210414733
+  },
+  "Case B: rate held at FY2026 level (dr = 0)": {
+   "shift": null,
+   "shift_q": null,
+   "q2030": 21.367667847778716,
+   "q2035": 23.198682012262488,
+   "q2045": 28.820174103979802
+  },
+  "Case C: rate slope fitted 2021-2026 only (+0.424 pp/yr)": {
+   "shift": "2036-07",
+   "shift_q": 71.3770324699485,
+   "q2030": 35.91402623601677,
+   "q2035": 65.38996699469722,
+   "q2045": 216.40209854895005
+  }
+ },
+ "posts": [
+  "1/6 Predictive Hourglass Model, run 7 Dec 2026.\n\nGross debt: $40.808T (04 Dec).\nInterest-to-revenue (net interest / receipts): 11.0% in FY2000, 8.7% in FY2021, 19.5% in FY2026 (prelim.).",
+  "2/6 Trend lines fitted FY2000-FY2026:\n- Receipts +4.21%/yr\n- Gross debt +8.07%/yr\n- Primary deficit +1.22 pp of receipts/yr\n- Avg marketable rate -0.089 pp/yr\nThree cases differ only in the rate trend.",
+  "3/6 The model projects I/R at 1 Oct 2030 / 2035 / 2045:\n- A, full 2000-26 rate fit: 18.4% / 15.8% / 9.6%\n- B, rate flat: 21.4% / 23.2% / 28.8%\n- C, 2021-26 rate fit: 35.9% / 65.4% / 216.4%\nChart attached.",
+  "4/6 Paradigm-shift point (I/R growth positive and accelerating every month after):\n- A: none through 2066\n- B: none through 2066\n- C: on this trend, Jul 2036 (I/R 71.4%)\n25/30/40% are reference lines only.",
+  "5/6 Note on interest: net interest excludes interest credited to federal trust funds such as Social Security. As those funds draw down, the bonds they redeem are paid from general revenue, so I/R counting that interest runs higher.",
+  "6/6 The model runs the values: historic trend lines are measured, extended by calculation into future projected trends, and the resulting figures at each point and moment in time are reported without narrative."
+ ],
+ "v3": {
+  "nominal_growth": 3.846524854620781,
+  "cpi": 2.575081978521581,
+  "real_growth": 1.239564850689412,
+  "cpi_share": 67.3614838616599,
+  "r26": 3.4864128343765075,
+  "g26": 3.1874014515030247,
+  "ir26": 19.46493366455942,
+  "irg26": 25.177023842023715,
+  "gross26": 1.3603968663660104,
+  "p2030": 0.0415,
+  "p2035": 0.284,
+  "p2045": 0.284,
+  "q10": "Jun 2031",
+  "s": 0.33416034595578825,
+  "cents": 51.02338141576488
+ }
+}

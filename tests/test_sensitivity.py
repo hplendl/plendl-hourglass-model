@@ -1,5 +1,6 @@
+# FRED-edition validation check (legacy modules in hourglass/legacy); not part of the weekly Treasury/OMB pipeline.
 import math
-from hourglass.model import Trend, run, paradigm_shift
+from hourglass.legacy.model import Trend, run, paradigm_shift
 from hourglass import sens_data as sd
 from hourglass.sensitivity import run_delta, piecewise, smooth
 

@@ -17,12 +17,12 @@ is a claim on that same sand that is paid before anything else. The model measur
 grows relative to revenue and finds the calculated moment when that ratio stops merely rising and starts
 compounding at a rising rate (the trend line "turns parabolic").
 
-**Data (FRED, Federal Reserve Bank of St. Louis, https://fred.stlouisfed.org).** Fiscal years end 30 September.
-- `FYFR` federal receipts, `FYONET` Federal Net Outlays (total outlays), `FYOINT` Federal Outlays: Interest (annual, fiscal year).
-- `MTSR133FMS`, `MTSO133FMS` monthly Treasury receipts and outlays: the 12-month sum is the newest fiscal year's actual receipts and outlays before the annual series updates.
-- Debt: US Treasury Debt to the Penny (https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/), total public debt outstanding. Use its last record of each fiscal year for every year's debt, and its latest daily value as D0. Use this one concept throughout. (FRED `FYGFD`/`GFDEBTN` are reference only.)
-- `A091RC1Q027SBEA` federal interest payments and `FGRECPT` federal current receipts (quarterly, SAAR): observed interest-to-receipts check, and the growth factor used to estimate interest for the newest fiscal year (label that one value as an estimate).
-- `CURRCIR` currency in circulation: reported as context (level and year-on-year change). It is not an input to the recurrences.
+**Data (US Treasury and OMB; FRED only for CPI, M2 and the 10-year yield).** Fiscal years end 30 September.
+- OMB Historical Tables (FY2027 Budget): Table 1.1 receipts and outlays, Table 3.1 net interest (the headline interest measure, FY2000-FY2025).
+- Monthly Treasury Statement, September of the newest fiscal year: Table 1 year-to-date receipts and outlays, Table 9 net interest, for that year.
+- Treasury Fiscal Data: Historical Debt Outstanding (debt at each 30 September), Debt to the Penny (latest daily value is D0), Average Interest Rates (Total Marketable, September, for the rate trend).
+- Gross interest including interest credited to trust funds (Treasury Interest Expense dataset) is a secondary, clearly labelled line. It never replaces net interest.
+- Supplementary, for the inflation and rollover check only: FRED CPIAUCSL, M2SL, GS10.
 
 **Step 1 - history, FY2000 to the latest fiscal year.** For each year compute
 primary deficit P = outlays - receipts - interest (negative = primary surplus),
@@ -31,13 +31,13 @@ and the ratio q = interest / receipts (percent).
 
 **Step 2 - fit trend lines by ordinary least squares over the full window.**
 - Receipts: log-linear, giving annual growth g_R = exp(slope) - 1.
-- Effective rate: linear, slope dr in percentage points per year.
+- Rate: linear, slope dr in percentage points per year, fitted on the September average interest rate on total marketable debt (FY2001 onward).
 - Primary deficit as a share of receipts, s = P / R: linear, slope b_s per year. (The dollar series changes sign, so a log fit is undefined.)
 - Report each R^2. Gross debt CAGR is reported for reference only.
 
 **Step 3 - initialize at 1 October after the latest fiscal year.**
 D0 = latest daily Debt to the Penny; R0 = latest fiscal-year receipts; s0 = latest actual share P/R (no jump to the fitted level);
-r0 = latest effective rate.
+r0 = latest net interest / average of this and last year's gross debt.
 
 **Step 4 - run the recurrences monthly for 40 years, in nominal dollars (inflation already included):**
 
@@ -59,8 +59,7 @@ report "None through <last month>". 25%, 30% and 40% are reference lines only an
 
 **Step 6 - report.** A table of fitted parameters with R^2; a yearly table (1 October) of debt, interest, revenue,
 primary deficit, rate and I/R for each case; the historic table; a chart of historic plus projected I/R with the
-paradigm-shift points marked; observed context (currency in circulation, NIPA interest / receipts); the FRED series
-IDs and download date. End with: "Not a Treasury, Federal Reserve, or CBO product. Not financial, investment,
+paradigm-shift points marked; the gross-interest secondary line; an inflation and rollover check (real versus nominal receipts growth, CPI share of growth, effective rate versus receipts growth, repricing share per year from the average maturity and bills share, probability of a break by 2030/2035/2045, the deficit-to-receipts path); the source list and download dates. End with: "Not a Treasury, Federal Reserve, or CBO product. Not financial, investment,
 budget, or policy advice."
 
 **Rules.** Use only the downloaded data. Do not re-round numbers between steps. State every approximation.

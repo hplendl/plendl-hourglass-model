@@ -21,9 +21,10 @@ from dataclasses import replace
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from . import fred, sens_data as sd
-from .data import build_history
-from .model import Trend, run, paradigm_shift, ols, first_cross, add_months
+from .legacy import fred
+from . import sens_data as sd
+from .legacy.data import build_history
+from .legacy.model import Trend, run, paradigm_shift, ols, first_cross, add_months
 
 CASE_NAMES = ("A", "B", "C")
 COLORS = {"A": "#1f2a44", "B": "#2e7d32", "C": "#b03a2e"}

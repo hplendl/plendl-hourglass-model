@@ -1,2 +1,2 @@
-"""Plendl Hourglass Model: open, FRED-based fiscal trend-line model."""
-__version__ = "1.0.0"
+"""Plendl Hourglass Model: Treasury/OMB net-interest trend-line model with an inflation and rollover check."""
+__version__ = "2.0.0"

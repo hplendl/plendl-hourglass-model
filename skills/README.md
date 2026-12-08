@@ -5,9 +5,8 @@ Each folder has a `SKILL.md`: plain-markdown instructions with a short YAML head
 
 | Skill | What it does |
 | --- | --- |
-| [hourglass-fred-run](hourglass-fred-run/SKILL.md) | Runs this repo's FRED edition, sanity-checks it against the previous run and publishes the weekly refresh (`update.sh`). |
-| [hourglass-treasury-run](hourglass-treasury-run/SKILL.md) | The original Treasury Fiscal Data + OMB data path with cached source files, the trend-line build, the PDF step and the weekly wrapper (`hourglass_run.py`). It reproduces the 20 Oct 2026 run. |
-| [hourglass-x-thread](hourglass-x-thread/SKILL.md) | Turns a run into a 5-post X thread, chart and table images, and an optional article. Covers the weekly prep, post and record routine and the wording checks. |
+| [hourglass-run](hourglass-run/SKILL.md) | Runs this repo's Treasury/OMB edition (net-interest headline, gross interest secondary, inflation and rollover check), sanity-checks it against the previous run and publishes the weekly refresh (`update.sh`). |
+| [hourglass-x-thread](hourglass-x-thread/SKILL.md) | Turns a run into a 6-post X thread, chart and table images, and an optional article. Covers the weekly prep, post and record routine and the wording checks. |
 
 The model math itself lives in [../PROMPT.md](../PROMPT.md) and [../README.md](../README.md).
 

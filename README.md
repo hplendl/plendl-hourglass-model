@@ -1,15 +1,14 @@
-# Plendl Hourglass Model (FRED edition)
+# Plendl Hourglass Model (Treasury/OMB edition)
 
-An open, reproducible US federal fiscal runway model by Harry Plendl. It downloads public data from
-[FRED](https://fred.stlouisfed.org) (Federal Reserve Bank of St. Louis), plus Treasury's daily Debt to the Penny for the debt level, fits historic trend lines, extends them
-with fixed accounting recurrences, and reports when the interest-to-revenue ratio "turns parabolic".
+An open, reproducible US federal fiscal runway model by Harry Plendl. It reads public Treasury and OMB data, fits historic trend lines, extends
+them with fixed accounting recurrences, and reports when the interest-to-revenue ratio "turns parabolic". Since 7 December 2026 it also reports an
+**inflation and rollover check** that separates inflation from real growth and lets the interest rate catch up as debt is refinanced.
 
-The goal is for anyone to **check the math and watch the trends**. Every number in a run comes from the
-downloaded data, which is saved next to the report (`fred_raw.csv`).
+The goal is for anyone to **check the math and watch the trends**. Every number in a run comes from the cached source files in [`data/`](data/).
 
 - Full prompt (do it yourself or with any AI assistant): [PROMPT.md](PROMPT.md)
-- Latest reference run: [outputs/latest/Plendl_Hourglass_Model_report.pdf](outputs/latest/Plendl_Hourglass_Model_report.pdf) ([markdown](outputs/latest/report.md), [history CSV](outputs/latest/history.csv), [projection CSV](outputs/latest/projection.csv), [raw FRED data](outputs/latest/fred_raw.csv))
-- Skills (agent instructions and helper scripts used to run and share the model): [skills/](skills/README.md)
+- Latest run: [outputs/latest/Plendl_Hourglass_Model_report.pdf](outputs/latest/Plendl_Hourglass_Model_report.pdf) ([markdown](outputs/latest/report.md)); v3 detail: [outputs/v3_cache/report.md](outputs/v3_cache/report.md)
+- Skills (agent instructions used to run and share the model): [skills/](skills/README.md)
 - Archive of dated runs: [outputs/runs/](outputs/runs/) (refreshed weekly)
 
 > **Not financial advice.** This is an arithmetic exercise on published series under pure status-quo inertia.
@@ -17,7 +16,7 @@ downloaded data, which is saved next to the report (`fred_raw.csv`).
 
 ## Video walkthrough
 
-A 5.5-minute narrated explainer of the model, what the November 30, 2026 run's figures mean, and the case for action.
+A 5.5-minute narrated explainer of the model, what the November 30, 2026 run's figures mean (recorded on the earlier FRED edition, before the 7 December 2026 switch to Treasury/OMB net interest), and the case for action.
 
 - [Watch the video on GitHub](https://github.com/hplendl/plendl-hourglass-model/blob/main/docs/video/Hourglass_Explainer.mp4)
 - [MP3](docs/video/Hourglass_Explainer.mp3)
@@ -28,42 +27,43 @@ A 5.5-minute narrated explainer of the model, what the November 30, 2026 run's f
 ```bash
 git clone https://github.com/hplendl/plendl-hourglass-model
 cd plendl-hourglass-model
-pip install -r requirements.txt
-python -m hourglass.run --out my_run      # writes report.md, PDF, charts, CSVs
+pip install -r requirements.txt            # also needs google-chrome or chromium for the PDF
+python -m hourglass.run --out my_run                 # builds from the cached data in data/
+python -m hourglass.run --out my_run --refresh       # first re-download Treasury and FRED (CPI, M2, GS10) data
+python -m hourglass.run --out my_run --refresh-v3    # also re-run the inflation/rollover model (a few seconds)
 python -m pytest -q tests
 ```
 
-No API key is needed (it uses FRED's public `fredgraph.csv` download). If you have a free
-[FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html), `export FRED_API_KEY=...` and the official API is used instead.
+Output (`Predictive_Hourglass_<date>`): `.md`, `.pdf`, `_chart.png`, `_v3_fan.png`, a 6-post thread draft (`thread_<date>.txt`), `build_result.json`. No API key is needed. Nothing is posted anywhere.
 
-## Data (FRED series)
+## Net interest versus gross interest (read this first)
 
-| Series | What | Units | Role |
-| --- | --- | --- | --- |
-| [FYFR](https://fred.stlouisfed.org/series/FYFR) | Federal receipts, fiscal year | $M | Revenue R |
-| [FYONET](https://fred.stlouisfed.org/series/FYONET) | Federal Net Outlays (total outlays), fiscal year | $M | Total outlays; primary deficit P is derived from it |
-| [FYOINT](https://fred.stlouisfed.org/series/FYOINT) | Federal Outlays: Interest, fiscal year | $M | Interest I (historic) |
-| [FYGFD](https://fred.stlouisfed.org/series/FYGFD) | Gross federal debt, fiscal year (OMB concept) | $B | Reference only |
-| [GFDEBTN](https://fred.stlouisfed.org/series/GFDEBTN) | Federal debt: total public debt, quarterly | $M | Reference only |
-| [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/) (US Treasury, keyless API) | Total public debt outstanding, daily | $ | Debt at every fiscal-year end (effective rate) and starting debt D0 |
-| [MTSR133FMS](https://fred.stlouisfed.org/series/MTSR133FMS) | Monthly Treasury Statement receipts | $M | Newest fiscal year receipts (actual, 12-month sum) |
-| [MTSO133FMS](https://fred.stlouisfed.org/series/MTSO133FMS) | Monthly Treasury Statement outlays | $M | Newest fiscal year outlays (actual, 12-month sum) |
-| [A091RC1Q027SBEA](https://fred.stlouisfed.org/series/A091RC1Q027SBEA) | Federal interest payments (NIPA), quarterly SAAR | $B | Observed check; growth factor for the newest year's interest estimate |
-| [FGRECPT](https://fred.stlouisfed.org/series/FGRECPT) | Federal current receipts (NIPA), quarterly SAAR | $B | Observed interest/receipts check |
-| [CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) | CPI-U all items, US city average (BLS), monthly, SA | index | Display only: purchasing power of a 2000 dollar = 100 x CPI(2000 avg) / CPI(month), in cents, charted next to debt and interest (`chart_debt_purchasing_power.png`). Not a model input. Source: [BLS CPI](https://www.bls.gov/cpi/) |
-| [CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) | CPI-U all items, US city average (BLS), monthly, seasonally adjusted | index 1982-84=100 | Display only: purchasing power of a 2000 dollar = 100 x CPI(2000 average) / CPI(month), in cents, charted next to debt and interest (`chart_debt_purchasing_power.png`). Not a model input. Source: [BLS CPI](https://www.bls.gov/cpi/) via FRED; retrieval date is printed in each report. |
-| [CURRCIR](https://fred.stlouisfed.org/series/CURRCIR) | Currency in circulation | $B | Context (reported, not a recurrence input) |
+- **Headline: net interest** (Treasury/OMB). FY2026: $1.052 T on receipts of $5.403 T = **19.5%**. This is the measure OMB, CBO and Treasury report.
+- **Secondary line: gross interest** = net interest plus interest the government credits to its own trust funds (Treasury Interest Expense dataset). FY2026: $1.360 T = **25.2%** of receipts. It is shown beside the headline and never replaces it.
+- Why both: trust-fund interest is paid from one government account to another, so it is left out of the net figure. As Social Security and other funds draw down, the bonds they redeem are paid from general revenue, so that interest turns into a cash cost. The gap between the two lines is that pressure.
+- Earlier editions of this repo (to 1 December 2026) used FRED's interest-outlay series, which counted trust-fund interest and so reported the 25.2% figure as the headline. Those runs remain in `outputs/runs/` for the record; they are not comparable with the net figures.
 
-## The math
+## Data
 
-Fiscal years end 30 September. History runs FY2000 to the latest fiscal year.
+| Source | What | Role |
+| --- | --- | --- |
+| [OMB Historical Tables](https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/) 1.1, 3.1, 7.1, 8.1 | Receipts, outlays, net interest, debt held by the public, mandatory and discretionary outlays, FY2000-FY2025 | Headline history |
+| [Monthly Treasury Statement](https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/) Tables 1 and 9 | FY2026 receipts, outlays and net interest (preliminary, through September 2026) | Newest fiscal year |
+| [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/) | Total public debt, daily | Starting debt D0 |
+| [Historical Debt Outstanding](https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/) | Gross debt at each 30 September | Debt history |
+| [Average Interest Rates](https://fiscaldata.treasury.gov/datasets/average-interest-rates-treasury-securities/) | Total marketable, September | Rate trend |
+| [Interest Expense on the Debt Outstanding](https://fiscaldata.treasury.gov/datasets/interest-expense-debt-outstanding/) | Interest incl. trust-fund interest | Gross-interest secondary line |
+| [MSPD Table 3](https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/), Treasury Quarterly Release | Maturity ladder, bills share, average maturity (71 months) | Repricing share |
+| FRED: [CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL), [M2SL](https://fred.stlouisfed.org/series/M2SL), [GS10](https://fred.stlouisfed.org/series/GS10) | CPI-U, M2, 10-year yield | **Supplementary only** (inflation section). FRED is not used for receipts, outlays, interest or debt |
 
-- Primary deficit: `P_y = outlays_y - receipts_y - net_interest_y`
-- Effective rate: `r_y = net_interest_y / ((debt_{y-1} + debt_y) / 2)`
-- Interest-to-revenue: `q_y = net_interest_y / receipts_y`
+`--refresh` re-downloads Debt to the Penny, Historical Debt Outstanding, Average Interest Rates and the three FRED series. The OMB tables (annual), MTS Tables 1 and 9, Interest Expense and MSPD Table 3 are updated by hand when a new fiscal year or month is published (download with `curl -g`, because the API uses `page[size]`); `history.py` and `build.py` take FY2026 as the newest year and need a bump when FY2027 data lands.
 
-Trend lines (OLS over the window): receipts log-linear (`g_R = e^slope - 1`); effective rate linear (`dr` pp/yr);
-primary-deficit share `s = P/R` linear (`b_s`/yr).
+## The math: three equal-weight cases
+
+Fiscal years end 30 September; history runs FY2000 to FY2026.
+
+- Primary deficit: `P_y = outlays_y - receipts_y - net_interest_y`; interest-to-revenue `q_y = net_interest_y / receipts_y`.
+- Trend lines (OLS, FY2000-FY2026): receipts log-linear (`g_R = e^slope - 1`); September average marketable rate linear (`dr` pp/yr, FY2001-FY2026); primary-deficit share `s = P/R` linear (`b_s`/yr).
 
 Recurrences, monthly, nominal:
 
@@ -76,13 +76,24 @@ r_t+1 = r_t + dr / 12
 q_t   = I_t / R_t
 ```
 
-Cases: **A** all trends fitted over the full window; **B** rate held flat; **C** rate slope fitted over the last six fiscal years.
+The start is Debt to the Penny (D0), FY2026 receipts, the actual FY2026 deficit share, and r0 = FY2026 net interest / average FY2025-FY2026 gross debt. Cases: **A** all trends fitted over the full window; **B** rate held flat; **C** rate slope fitted from FY2021 only.
 
-**Paradigm-shift point:** with `g_q(t) = 12 ln(q_{t+1}/q_t)` and `a(t) = g_q(t) - g_q(t-1)`, the first month from which
-every remaining month of the 40-year horizon has `g_q > 0` and `a > 0`: interest growth outruns revenue growth and the
-gap itself keeps widening. 25/30/40% lines are reference only.
+**Paradigm-shift point:** with `g_q(t) = 12 ln(q_{t+1}/q_t)` and `a(t) = g_q(t) - g_q(t-1)`, the first month from which every remaining month of the 40-year horizon has `g_q > 0` and `a > 0`: interest growth outruns revenue growth and the gap itself keeps widening. 25/30/40% lines are reference only. 7 Dec 2026: A none, B none, C July 2036 (I/R 71.4%).
 
-## Sensitivity and validation checks (not headline cases)
+## Inflation and rollover check (v3; report section only, does not replace the three cases)
+
+About two-thirds of nominal receipts growth since FY2000 is CPI-U inflation (3.85% nominal, 2.58% CPI-U, 1.24% real per year), so the nominal trend flatters the picture, and interest costs lag because existing debt reprices only as it matures. The v3 model ([`hourglass/v3/`](hourglass/v3/), Monte Carlo, 4,000 paths, fixed seed) projects:
+
+- receipts as real growth x CPI-U; mandatory outlays indexed to inflation; interest from a **rollover rate**: each year a share *s* of marketable debt reprices to a market rate (real 10-year rate + inflation). *s* = 33.4% per year, from the 71-month weighted average maturity and the 23% bills share (1/WAM alone would give 16.9%); the actual maturity ladder (MSPD Table 3) is reported next to it;
+- the effective rate versus receipts growth (FY2026: 3.49% vs 3.19%);
+- **P(break) by 2030 / 2035 / 2045** (7 Dec 2026: 4% / 28% / 28%; earliest 10% of paths Jun 2031) where a break needs, in every month from then on, (a) interest plus mandatory outlays above receipts, (b) effective rate above nominal receipts growth, (c) I/R rising with a positive first difference;
+- the deficit-to-receipts path (36.9% in FY2026; median 46% in 2030, 51% in 2035, 70% in 2045) and interest's share of the deficit, for net and gross I/R.
+
+It is a range, not a date. Backtests from FY2010, FY2015 and FY2019 are in [outputs/v3_cache/report.md](outputs/v3_cache/report.md); the model under-forecast the 2022-24 rise in interest. Assumptions that are not sourced (3-month average bill maturity, 60% COLA-indexed mandatory share, flat intragovernmental holdings) are listed there.
+
+## Sensitivity and validation checks (not headline cases; FRED-edition legacy code)
+
+These checks were built on the earlier FRED edition and still run on it (`hourglass/legacy/`); they are not part of the weekly Treasury/OMB pipeline. Their revenue series is FRED `FYFR`, which matches the OMB/Treasury receipts used in the weekly run.
 
 `python -m hourglass.sensitivity --out outputs/sensitivity` (add `--refresh` to re-download the cached public inputs in `data/sensitivity/`).
 Cases A, B and C, their equal weighting and the paradigm-shift test are not changed by these checks. Output:
@@ -101,24 +112,17 @@ Cases A, B and C, their equal weighting and the paradigm-shift test are not chan
 
 ## Approximations and known differences
 
-- **Newest fiscal year.** Until FRED's annual series post it, receipts and outlays are the sum of the 12 monthly
-  MTS values. These are actuals (they match the September MTS year-to-date totals). Net interest for that year is an
-  **estimate**, marked `*`: last official FYOINT scaled by the growth of NIPA interest payments (latest 4 quarters vs prior 4).
-- **Debt measure (one concept throughout).** Debt for every year is Treasury's Debt to the Penny (total public debt
-  outstanding) on the last record of the fiscal year (30 Sep or the business day before), e.g. $40.172T on 2026-09-30.
-  The effective rate r = interest / average of the two year-end values uses only this series, so it never mixes concepts.
-  D0 is the latest daily value ($40.463T on 2026-10-23 at publication). FRED's FYGFD (OMB gross debt, about $0.26T lower
-  for FY2025) and GFDEBTN (quarterly) are downloaded for reference only.
-- **Rate trend.** FRED has no "average interest rate on marketable debt" series, so the rate trend is fitted on the
-  effective rate (interest / average fiscal-year-end debt). Earlier Treasury-data runs fitted the September average marketable
-  rate, which gave a steeper negative full-window slope.
-- **CURRCIR** updates with a lag and is shown as context only.
+- **Newest fiscal year.** FY2026 is preliminary: receipts, outlays and net interest are the September 2026 MTS fiscal-year-to-date figures.
+- **Debt.** Gross debt is Treasury's Historical Debt Outstanding at 30 September; D0 is the latest Debt to the Penny value. r0 uses net interest over the average of the two year-end gross debt values; the v3 effective rate uses debt held by the public (OMB Table 7.1).
+- **Rate trend.** Fitted on the September average rate on total marketable debt (FY2001-FY2026).
+- **CPI for FY2026** averages 11 published months (BLS did not publish October 2025).
 
 ## Model history
 
 - Early Oct 2026: annual threshold model with locked "accelerators" at 25/30/40% I/R and a displacement test (I > R - M).
 - 14 Oct 2026 onward: trend-line model above (no adders); 2000+ lookback with Treasury/OMB data.
-- 27 Oct 2026: this open FRED edition, same recurrences, FRED data only.
+- 27 Oct to 1 Dec 2026: an open FRED edition (FRED interest outlays, which include trust-fund interest).
+- 7 Dec 2026: back to Treasury/OMB net interest as the headline, gross interest as a labelled secondary line, and the v3 inflation and rollover check added.
 
 ## License
 

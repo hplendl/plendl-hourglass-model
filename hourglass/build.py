@@ -5,6 +5,7 @@ from .paths import ROOT, DATA
 OUT_DIR = os.path.abspath(os.environ["HG_OUT"]); os.makedirs(OUT_DIR, exist_ok=True)
 P = lambda f: os.path.join(OUT_DIR, f)
 from . import v3check as v3_check
+from . import v4check as v4_check
 from .pdf import md_to_pdf
 import datetime as dt
 import matplotlib; matplotlib.use("Agg")
@@ -38,6 +39,8 @@ SH = {k: paradigm_shift2(v) for k, v in RUN.items()}
 rows = RUN[next(iter(RUN))]; shift = SH[next(iter(SH))]
 END = rows[-1]["month"].strftime("%B %Y")
 V3MD, V3F = v3_check.build(OUT_DIR, TAG, fit_gR=gR, do_refresh=bool(os.environ.get("HG_REFRESH_V3")))
+V3MD = V3MD.replace("## Inflation and rollover check (report section only; it does not replace the three cases)", "## Sensitivity: v3 inflation and rollover model (superseded by v4 for the forecast)")
+V4MD, V4F = v4_check.build(OUT_DIR, TAG, do_refresh=bool(os.environ.get("HG_REFRESH_V4")))
 fmt = lambda s: f"{s['month']:%B %Y} (I/R {s['q']:.1f}%)" if s else f"None through {END}"
 
 # chart
@@ -136,6 +139,7 @@ Rate handling: the marketable average rate falls from 5.82% (FY2001) to 1.47% (F
 
 *{CAPTION}* The 25%, 30% and 40% lines are reference lines only.
 
+{V4MD}
 {V3MD}
 ## Social Security trustees note
 
@@ -210,7 +214,7 @@ for w in ("crisis", "collapse", "hyperinflation", "breaks", "breach", "runaway",
 import json as _J
 _J.dump({"run_date": RUNDATE.isoformat(), "tag": TAG, "dtp_date": DDATE.isoformat(), "D0": D0, "r0": r0,
  "fits": {k: float(v) for k, v in FIT.items()}, "dr21": dr21, "cases": {k: {"shift": (f"{v['month']:%Y-%m}" if v else None), "shift_q": (v["q"] if v else None),
- "q2030": y(RUN[k],2030), "q2035": y(RUN[k],2035), "q2045": y(RUN[k],2045)} for k, v in SH.items()}, "posts": posts, "v3": {k: (float(v) if not isinstance(v, str) else v) for k, v in V3F.items()}}, open(P("build_result.json"),"w"), indent=1, default=str)
+ "q2030": y(RUN[k],2030), "q2035": y(RUN[k],2035), "q2045": y(RUN[k],2045)} for k, v in SH.items()}, "posts": posts, "v3": {k: (float(v) if not isinstance(v, str) else v) for k, v in V3F.items()}, "v4": {k: (float(v) if not isinstance(v, str) else v) for k, v in V4F.items()}}, open(P("build_result.json"),"w"), indent=1, default=str)
 print({k: fmt(v) for k, v in SH.items()}, [len(p) for p in posts])
 
 open(P(f"thread_{RUNDATE.isoformat()}.txt"), "w").write("\n\n".join(f"--- Post {i+1}" + (f" [attach {TAG}_chart.png]" if i == 2 else "") + "\n" + p for i, p in enumerate(posts)) + "\n")

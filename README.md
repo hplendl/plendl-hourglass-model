@@ -7,7 +7,7 @@ them with fixed accounting recurrences, and reports when the interest-to-revenue
 The goal is for anyone to **check the math and watch the trends**. Every number in a run comes from the cached source files in [`data/`](data/).
 
 - Full prompt (do it yourself or with any AI assistant): [PROMPT.md](PROMPT.md)
-- Latest run: [outputs/latest/Plendl_Hourglass_Model_report.pdf](outputs/latest/Plendl_Hourglass_Model_report.pdf) ([markdown](outputs/latest/report.md)); v3 detail: [outputs/v3_cache/report.md](outputs/v3_cache/report.md)
+- Latest run: [outputs/latest/Plendl_Hourglass_Model_report.pdf](outputs/latest/Plendl_Hourglass_Model_report.pdf) ([markdown](outputs/latest/report.md)); v4 forecast detail: [outputs/v4_cache/report.md](outputs/v4_cache/report.md) ([PDF](outputs/v4_cache/Predictive_Hourglass_v4_report.pdf)); v3 sensitivity detail: [outputs/v3_cache/report.md](outputs/v3_cache/report.md)
 - Skills (agent instructions used to run and share the model): [skills/](skills/README.md)
 - Archive of dated runs: [outputs/runs/](outputs/runs/) (refreshed weekly)
 
@@ -30,11 +30,12 @@ cd plendl-hourglass-model
 pip install -r requirements.txt            # also needs google-chrome or chromium for the PDF
 python -m hourglass.run --out my_run                 # builds from the cached data in data/
 python -m hourglass.run --out my_run --refresh       # first re-download Treasury and FRED (CPI, M2, GS10) data
-python -m hourglass.run --out my_run --refresh-v3    # also re-run the inflation/rollover model (a few seconds)
+python -m hourglass.run --out my_run --refresh-v3    # also re-run the v3 sensitivity model (a few seconds)
+python -m hourglass.run --out my_run --refresh-v4    # also re-run the v4 forecast model, its report and PDF (about 10 s)
 python -m pytest -q tests
 ```
 
-Output (`Predictive_Hourglass_<date>`): `.md`, `.pdf`, `_chart.png`, `_v3_fan.png`, a 6-post thread draft (`thread_<date>.txt`), `build_result.json`. No API key is needed. Nothing is posted anywhere.
+Output (`Predictive_Hourglass_<date>`): `.md`, `.pdf`, `_chart.png`, `_v4_fan.png`, `_v3_fan.png`, a 6-post thread draft (`thread_<date>.txt`), `build_result.json`. No API key is needed. Nothing is posted anywhere.
 
 ## Net interest versus gross interest (read this first)
 
@@ -80,7 +81,18 @@ The start is Debt to the Penny (D0), FY2026 receipts, the actual FY2026 deficit 
 
 **Paradigm-shift point:** with `g_q(t) = 12 ln(q_{t+1}/q_t)` and `a(t) = g_q(t) - g_q(t-1)`, the first month from which every remaining month of the 40-year horizon has `g_q > 0` and `a > 0`: interest growth outruns revenue growth and the gap itself keeps widening. 25/30/40% lines are reference only. 7 Dec 2026: A none, B none, C July 2036 (I/R 71.4%).
 
-## Inflation and rollover check (v3; report section only, does not replace the three cases)
+## Forecast: v4 model (hourglass/v4)
+
+The forecast section of each report comes from the v4 model ([`hourglass/v4/`](hourglass/v4/), Monte Carlo, 4,000 paths, seed 20261207). It keeps the v3 rollover machinery (33.4% of marketable debt reprices each year) and adds:
+
+- **Real-rate anchor outside zero rates:** the average ex-post real 10-year rate (GS10 minus CPI-U, fiscal-year averages) over FY1990-2026 excluding FY2009-2021 = 2.05 pp; the centre is the larger of that and today's 1.63 pp, approached at 20% per year.
+- **Bond-market feedback (term premium):** +2.5 bp per pp of debt held by the public / GDP and +10 bp per pp of deficit / GDP above FY2026 levels (100.6% and 6.2%), within the ranges of Laubach (2009) and Gamber and Seliski (CBO, 2019). Coefficients are quoted from memory of those papers; sensitivities at 0, half and double are in the v4 report.
+- **Correlated draws:** the real rate moves one for one with the real GDP growth draw, so high growth does not pair with falling rates.
+- **No deficit decline without policy:** real receipts growth is capped at the real growth of non-interest outlays; mandatory outlays follow their real trend (3.55% per year) with 60% COLA indexing.
+
+7 Dec 2026: **P(break) by 2030 / 2035 / 2045 = 44% / 77% / 99%**; break month 10th percentile Dec 2029, median Mar 2031. Net I/R median 28% (2030), 39% (2035), 100% (2045). On the original weekly identity (gross debt x average marketable rate) I/R passes 30% in FY2028 and 40% in FY2033, close to the September-November 2026 weekly reports; on net interest the same lines are reached in FY2032 and FY2036. The v4 report reconciles the old weekly reports, the template cases, v3 and v4, and backtests from FY2010, FY2015 and FY2019 (the FY2010 origin misses badly; documented).
+
+## Sensitivity: v3 inflation and rollover model (superseded by v4 for the forecast)
 
 About two-thirds of nominal receipts growth since FY2000 is CPI-U inflation (3.85% nominal, 2.58% CPI-U, 1.24% real per year), so the nominal trend flatters the picture, and interest costs lag because existing debt reprices only as it matures. The v3 model ([`hourglass/v3/`](hourglass/v3/), Monte Carlo, 4,000 paths, fixed seed) projects:
 
@@ -122,7 +134,7 @@ Cases A, B and C, their equal weighting and the paradigm-shift test are not chan
 - Early Oct 2026: annual threshold model with locked "accelerators" at 25/30/40% I/R and a displacement test (I > R - M).
 - 14 Oct 2026 onward: trend-line model above (no adders); 2000+ lookback with Treasury/OMB data.
 - 27 Oct to 1 Dec 2026: an open FRED edition (FRED interest outlays, which include trust-fund interest).
-- 7 Dec 2026: back to Treasury/OMB net interest as the headline, gross interest as a labelled secondary line, and the v3 inflation and rollover check added.
+- 7 Dec 2026: back to Treasury/OMB net interest as the headline, gross interest as a labelled secondary line, and the v3 inflation and rollover check added. Later the same day: the v4 model (real-rate anchor outside zero rates, bond-market feedback, correlated draws) became the forecast section; v3 stays as a sensitivity.
 
 ## License
 

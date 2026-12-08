@@ -7,7 +7,7 @@ D=$(date +%F)
 git pull --rebase --quiet || true
 python3 -m pytest -q tests
 rm -rf outputs/latest
-python3 -m hourglass.run --out outputs/latest --date "$D" --refresh
+python3 -m hourglass.run --out outputs/latest --date "$D" --refresh --refresh-v4
 mkdir -p "outputs/runs/$D"
 cp outputs/latest/* "outputs/runs/$D/"
 git add -A outputs data

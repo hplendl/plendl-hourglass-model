@@ -114,7 +114,28 @@ In Case A the calculated ratio reaches zero in May 2057, because the fitted rate
 
 *Values are calculated from historic trend lines extended into projected trends. The paradigm-shift point is the calculated moment at which the trend lines become parabolic.* The 25%, 30% and 40% lines are reference lines only.
 
-## Inflation and rollover check (report section only; it does not replace the three cases)
+## Forecast (v4 model)
+
+The forecast uses the v4 model (code in `hourglass/v4/`; full report `outputs/v4_cache/report.md` and `Predictive_Hourglass_v4_report.pdf`). Monte Carlo, 4,000 paths, seed 20261207. Receipts are real growth x CPI-U. Interest follows a rollover rate: 33.4% of marketable debt reprices each year to a market rate = real 10-year rate + inflation + term premium. The real-rate centre is 2.05 pp (FY1990-2026 average excluding FY2009-2021, floored at today's 1.63 pp). Term premium: 2.5 bp per pp of public debt/GDP plus 10 bp per pp of deficit/GDP above FY2026 levels (ranges from Laubach 2009 and Gamber and Seliski, CBO 2019; quoted from memory, with sensitivities). The real rate moves with real GDP growth; real receipts growth is capped at the real growth of non-interest outlays (no policy change assumed). Net interest is the headline; gross interest is the secondary line.
+
+- **P(break) by 2030 / 2035 / 2045: 44% / 77% / 99%.** Break month: 10th percentile Dec 2029, median Mar 2031, 90th percentile Aug 2039.
+- Test (all three, every later month through Sep 2050): interest plus mandatory outlays above receipts; effective rate above nominal receipts growth; I/R first and second differences positive.
+- Net I/R reaches 30% in FY2032 and 40% in FY2036 (median). On the original weekly identity (gross debt x average marketable rate), 30% in FY2028 and 40% in FY2033; gross debt passes $60 T in FY2033.
+
+| FY | Net I/R % median (10th-90th) | Gross I/R % (secondary) | Old-identity I/R % | Avg marketable rate % | Deficit / receipts % median (10th-90th) |
+| --- | --- | --- | --- | --- | --- |
+| 2030 | 28.2 (25.6-32.5) | 33.2 | 36.1 | 4.52 | 50 (44-66) |
+| 2035 | 38.9 (29.7-58.5) | 43.3 | 47.7 | 5.15 | 67 (49-114) |
+| 2045 | 99.7 (51.6-318.0) | 103.8 | 118.6 | 8.09 | 143 (72-434) |
+
+Sensitivities (no feedback, low and high feedback, other real-rate anchors, no correlation, uncapped receipts) and backtests from FY2010, FY2015 and FY2019 are in `outputs/v4_cache/report.md`, with a reconciliation against the September-November 2026 weekly reports, the FRED edition and the template cases.
+
+![v4 fan chart](Predictive_Hourglass_2026-12-07_v4_fan.png)
+
+*Median and percentile bands of net I/R across 4,000 paths (v4); grey dashed line = v3 median.*
+
+
+## Sensitivity: v3 inflation and rollover model (superseded by v4 for the forecast)
 
 This section separates inflation from real growth and lets the interest rate catch up as debt is refinanced. It uses the v3 model (Monte Carlo, 4,000 paths, seed 20261207; code in `hourglass/v3/`). Net interest is the headline; gross interest (including interest credited to trust funds) is the secondary line.
 

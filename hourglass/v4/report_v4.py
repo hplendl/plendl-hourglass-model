@@ -2,10 +2,10 @@
 import os, json, shutil, subprocess, numpy as np, warnings; warnings.filterwarnings("ignore")
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 try:
-    from . import model_v4 as M
+    from . import model_v4 as M, records as RC, accel as AC
     from ..paths import V3OUT
 except ImportError:
-    import model_v4 as M; V3OUT = "../model_v3"
+    import model_v4 as M, records as RC, accel as AC; V3OUT = "../model_v3"
 H, YEARS, ft, mlabel, HZ, OUT = M.H, M.YEARS, M.ft, M.mlabel, M.HZ, M.OUT
 P = lambda f: os.path.join(OUT, f)
 R = json.load(open(P("results.json"))); C = np.load(P("fan_cache.npz")); B = R["base"]; c = R["calib"]; X = R["cross"]
@@ -115,6 +115,14 @@ for t in ["OMB Budget FY2027 Historical Tables 1.1, 3.1, 7.1, 8.1 (April 2026)."
           "FRED: CPIAUCSL, GS10 (1953-Nov 2026), GDP and GDPC1 (through 2026Q3), retrieved 7 Dec 2026.",
           "Laubach (2009), JEEA 7(4); Gamber and Seliski (2019), CBO Working Paper 2019-01 (coefficients from memory).",
           "Earlier Hourglass reports: weekly PDFs of 15 Sep, 4 Oct, 4 Nov, 16 Nov and 23 Nov 2026; FRED-edition runs 27 Oct-1 Dec 2026 (plendl-hourglass-model outputs/runs); template run 7 Dec 2026."]: A(f"- {t}")
+if os.path.exists(P("accel.json")):          # forecast record vs actual + acceleration correction (records.py, accel.py)
+    X = json.load(open(P("accel.json"))); recs, dtp, sc = RC.run(refresh=False); XU, XC, cal = X["uncorrected"], X["corrected"], X["calibration"]
+    yv = [str(y) for y in range(2026, 2034)]; v4c = dict(dates=[AC.fye(int(y)) for y in yv], u=[XU["debt"][y][1] for y in yv], c=[XC["debt"][y][1] for y in yv])
+    RC.chart(recs, dtp, P("forecast_record_vs_actual.png"), v4c)
+    A("\n## 10. Forecast record vs actual\n"); A(RC.md_tables(sc)); A("\n![Forecast record vs actual](forecast_record_vs_actual.png)\n")
+    A("\n## 11. Acceleration correction and corrected v4\n"); A(open(P("accel_section.md")).read()); A("\n![Corrected v4](hourglass_v4_corrected_fan.png)\n")
+    i1 = next(i for i, t in enumerate(L) if t.startswith("## 1"))
+    L.insert(i1, f"**Acceleration-corrected v4 (sections 10-11): P(break) by 2030 / 2035 / 2045 = {pc(XC['base']['p_by_2030'])} / {pc(XC['base']['p_by_2035'])} / {pc(XC['base']['p_by_2045'])}; break month 10th percentile {lab(XC['base']['q10'])}, median {lab(XC['base']['q50'])}. Uncorrected v4 (this report, sections 1-9): {pc(B['p_by_2030'])} / {pc(B['p_by_2035'])} / {pc(B['p_by_2045'])}; {lab(B['q10'])}, {lab(B['q50'])}.** Correction: +{cal['eps0']:.2f} pp a year of debt accrual on prior gross debt, calibrated on the May 2026 table (debt {cal['lead_fye2026_months']:.1f} months ahead of its path at FYE2026).\n")
 A("\n![v4 fan chart](hourglass_v4_fan.png)\n")
 open(P("report.md"), "w").write("\n".join(L))
 # PDF (headless Chrome), same method as hourglass/pdf.py

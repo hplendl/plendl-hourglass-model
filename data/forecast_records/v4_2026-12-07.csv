@@ -1,0 +1,17 @@
+record_id,record_date,source,fy,as_of,revenue_T,interest_T,ir_pct,gross_debt_T,interest_basis
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2026,,5.403,1.052,19.5,40.17,net
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2027,,5.668,1.218,21.5,42.44,net
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2028,,5.931,1.434,24.3,45.05,net
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2029,,6.195,1.634,26.5,48.0,net
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2030,,6.465,1.819,28.2,51.28,net
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2031,,6.744,2.01,29.9,54.89,net
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2032,,7.032,2.223,31.7,58.88,net
+v4u_2026-12-07,2026-12-07,"v4 median, uncorrected (2026-12-07)",2033,,7.329,2.465,33.7,63.26,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2026,,5.403,1.052,19.5,40.17,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2027,,5.668,1.218,21.5,43.16,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2028,,5.931,1.45,24.5,46.57,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2029,,6.195,1.672,27.1,50.4,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2030,,6.465,1.886,29.3,54.65,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2031,,6.744,2.117,31.5,59.32,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2032,,7.032,2.376,33.9,64.5,net
+v4c_2026-12-07,2026-12-07,"v4 median, acceleration-corrected (2026-12-07)",2033,,7.329,2.678,36.7,70.3,net

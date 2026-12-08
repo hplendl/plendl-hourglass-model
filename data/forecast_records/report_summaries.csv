@@ -1,0 +1,13 @@
+record_id,record_date,edition,d0_T,d0_date,year_30pct,year_40pct,year_60T_debt,year_I_gt_R,case_a,case_b,case_c,note
+wk2026-09-15,2026-09-15,accelerator report,40.054,2026-09-14,2028,2031,2033,2040,,,,I/R 25.2% on gross debt x rate (net basis 19.5%)
+wk2026-10-04,2026-10-04,accelerator report,40.261,2026-10-01,2029,2032,2033,2040,,,,FY2027 interest 1.405T on gross debt x rate
+wk2026-11-04,2026-11-04,accelerator report,40.52,2026-10-30,2030,2035,2033,,,,,
+wk2026-11-16,2026-11-16,accelerator report,40.61,2026-11-12,2028,2030,2032,,,,,40% I/R 2030 or debt above $60T in 2032; 50% I/R in 2032
+wk2026-11-23,2026-11-23,accelerator report,40.71,2026-11-20,2028,2031,2033,,,,,
+fred2026-10-27,2026-10-27,FRED edition,40.463,2026-10-23,,,,,none through Sep 2066,none through Sep 2066,June 2036 (I/R 55.4%),Case C 30%: May 2030; 40%: Mar 2033
+fred2026-11-03,2026-11-03,FRED edition,40.525,2026-10-30,,,,,none through Sep 2066,none through Sep 2066,January 2032 (I/R 42.3%),Case C 30%: Apr 2028; 40%: Jun 2031
+fred2026-11-10,2026-11-10,FRED edition,40.553,2026-11-06,,,,,none through Sep 2066,none through Sep 2066,January 2032 (I/R 42.3%),Case C 30%: Apr 2028; 40%: Jun 2031
+fred2026-11-17,2026-11-17,FRED edition,40.617,2026-11-13,,,,,none through Sep 2066,none through Sep 2066,January 2032 (I/R 42.3%),Case C 30%: Mar 2028; 40%: Jun 2031
+fred2026-11-24,2026-11-24,FRED edition,40.71,2026-11-20,,,,,none through Sep 2066,none through Sep 2066,January 2032 (I/R 42.4%),Case C 30%: Mar 2028; 40%: Jun 2031
+fred2026-12-01,2026-12-01,FRED edition,40.823,2026-11-27,,,,,none through Sep 2066,none through Sep 2066,January 2032 (I/R 42.5%),Case C 30%: Mar 2028; 40%: May 2031
+template2026-12-07,2026-12-07,template (Treasury/OMB net interest),40.8077,2026-12-04,,,,,none through Sep 2066,none through Sep 2066,July 2036 (I/R 71.4%),"template Cases A/B/C, Treasury/OMB net-interest edition (7 Dec 2026)"

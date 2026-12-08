@@ -31,7 +31,7 @@ pip install -r requirements.txt            # also needs google-chrome or chromiu
 python -m hourglass.run --out my_run                 # builds from the cached data in data/
 python -m hourglass.run --out my_run --refresh       # first re-download Treasury and FRED (CPI, M2, GS10) data
 python -m hourglass.run --out my_run --refresh-v3    # also re-run the v3 sensitivity model (a few seconds)
-python -m hourglass.run --out my_run --refresh-v4    # also re-run the v4 forecast model, its report and PDF (about 10 s)
+python -m hourglass.run --out my_run --refresh-v4    # also re-run v4, the acceleration correction, its report and PDF, and archive this run's v4 record (about 15 s)
 python -m pytest -q tests
 ```
 
@@ -81,7 +81,7 @@ The start is Debt to the Penny (D0), FY2026 receipts, the actual FY2026 deficit 
 
 **Paradigm-shift point:** with `g_q(t) = 12 ln(q_{t+1}/q_t)` and `a(t) = g_q(t) - g_q(t-1)`, the first month from which every remaining month of the 40-year horizon has `g_q > 0` and `a > 0`: interest growth outruns revenue growth and the gap itself keeps widening. 25/30/40% lines are reference only. 7 Dec 2026: A none, B none, C July 2036 (I/R 71.4%).
 
-## Forecast: v4 model (hourglass/v4)
+## Forecast: v4 model with acceleration correction (hourglass/v4)
 
 The forecast section of each report comes from the v4 model ([`hourglass/v4/`](hourglass/v4/), Monte Carlo, 4,000 paths, seed 20261207). It keeps the v3 rollover machinery (33.4% of marketable debt reprices each year) and adds:
 
@@ -90,7 +90,9 @@ The forecast section of each report comes from the v4 model ([`hourglass/v4/`](h
 - **Correlated draws:** the real rate moves one for one with the real GDP growth draw, so high growth does not pair with falling rates.
 - **No deficit decline without policy:** real receipts growth is capped at the real growth of non-interest outlays; mandatory outlays follow their real trend (3.55% per year) with 60% COLA indexing.
 
-7 Dec 2026: **P(break) by 2030 / 2035 / 2045 = 44% / 77% / 99%**; break month 10th percentile Dec 2029, median Mar 2031. Net I/R median 28% (2030), 39% (2035), 100% (2045). On the original weekly identity (gross debt x average marketable rate) I/R passes 30% in FY2028 and 40% in FY2033, close to the September-November 2026 weekly reports; on net interest the same lines are reached in FY2032 and FY2036. The v4 report reconciles the old weekly reports, the template cases, v3 and v4, and backtests from FY2010, FY2015 and FY2019 (the FY2010 origin misses badly; documented).
+Uncorrected, 7 Dec 2026: **P(break) by 2030 / 2035 / 2045 = 44% / 77% / 99%**; break month 10th percentile Dec 2029, median Mar 2031. Net I/R median 28% (2030), 39% (2035), 100% (2045).
+
+**Forecast record and acceleration correction (added 7 Dec 2026).** [`data/forecast_records/`](data/forecast_records/) archives dated forecasts: Harry Plendl's 12 May 2026 table (with the source PDF), the weekly reports of 15 Sep to 23 Nov 2026, the FRED-edition runs, the 7 Dec template cases, and each run's v4 median paths. Every weekly run scores them (`hourglass/v4/records.py`): Debt to the Penny from the fiscaldata API (cached in `data/dtp_daily.csv`; `HG_NO_NET=1` uses the cache) and OMB/MTS actuals, with the error in debt, interest, receipts and I/R and the lead or lag in months. The May table's FY2026 revenue and net interest were close (5.40 vs 5.403; 1.10 vs 1.052), but its debt was low: 39.50 vs 40.17 at FYE2026, actual debt 3.7 months ahead of its path, 5.1 months ahead on 4 Dec 2026. `hourglass/v4/accel.py` turns that into a correction: extra debt accrual of 1.74 pp a year on prior gross debt (calibrated so the May table matches FY2026; it corresponds to FY2026 debt growth of 6.73% vs 5.00% forecast; the non-deficit part of debt growth averaged 1.46 pp over FY2010-26), half to interest-bearing public debt and half to trust funds, with a 0.55 pp per-path spread. It compounds with the debt curve and feeds the term premium; the fitted slope over time is not distinguishable from zero. Corrected, 7 Dec 2026: **P(break) = 51% / 83% / 99%**, break month 10th percentile Jul 2029, median Dec 2030. The correction rests on one fiscal year of one forecast; the method, a check against the daily debt series, sensitivities and limits are in [outputs/v4_cache/report.md](outputs/v4_cache/report.md). On the original weekly identity (gross debt x average marketable rate) I/R passes 30% in FY2028 and 40% in FY2033, close to the September-November 2026 weekly reports; on net interest the same lines are reached in FY2032 and FY2036. The v4 report reconciles the old weekly reports, the template cases, v3 and v4, and backtests from FY2010, FY2015 and FY2019 (the FY2010 origin misses badly; documented).
 
 ## Sensitivity: v3 inflation and rollover model (superseded by v4 for the forecast)
 
@@ -134,7 +136,7 @@ Cases A, B and C, their equal weighting and the paradigm-shift test are not chan
 - Early Oct 2026: annual threshold model with locked "accelerators" at 25/30/40% I/R and a displacement test (I > R - M).
 - 14 Oct 2026 onward: trend-line model above (no adders); 2000+ lookback with Treasury/OMB data.
 - 27 Oct to 1 Dec 2026: an open FRED edition (FRED interest outlays, which include trust-fund interest).
-- 7 Dec 2026: back to Treasury/OMB net interest as the headline, gross interest as a labelled secondary line, and the v3 inflation and rollover check added. Later the same day: the v4 model (real-rate anchor outside zero rates, bond-market feedback, correlated draws) became the forecast section; v3 stays as a sensitivity.
+- 7 Dec 2026: back to Treasury/OMB net interest as the headline, gross interest as a labelled secondary line, and the v3 inflation and rollover check added. Later the same day: the v4 model (real-rate anchor outside zero rates, bond-market feedback, correlated draws) became the forecast section; v3 stays as a sensitivity. Same evening: forecast-record archive, per-run scoring against actuals, and the acceleration correction (corrected v4 is the headline, uncorrected v4 shown beside it).
 
 ## License
 

@@ -114,25 +114,118 @@ In Case A the calculated ratio reaches zero in May 2057, because the fitted rate
 
 *Values are calculated from historic trend lines extended into projected trends. The paradigm-shift point is the calculated moment at which the trend lines become parabolic.* The 25%, 30% and 40% lines are reference lines only.
 
-## Forecast (v4 model)
+## Forecast (v4 model, acceleration-corrected)
 
 The forecast uses the v4 model (code in `hourglass/v4/`; full report `outputs/v4_cache/report.md` and `Predictive_Hourglass_v4_report.pdf`). Monte Carlo, 4,000 paths, seed 20261207. Receipts are real growth x CPI-U. Interest follows a rollover rate: 33.4% of marketable debt reprices each year to a market rate = real 10-year rate + inflation + term premium. The real-rate centre is 2.05 pp (FY1990-2026 average excluding FY2009-2021, floored at today's 1.63 pp). Term premium: 2.5 bp per pp of public debt/GDP plus 10 bp per pp of deficit/GDP above FY2026 levels (ranges from Laubach 2009 and Gamber and Seliski, CBO 2019; quoted from memory, with sensitivities). The real rate moves with real GDP growth; real receipts growth is capped at the real growth of non-interest outlays (no policy change assumed). Net interest is the headline; gross interest is the secondary line.
 
-- **P(break) by 2030 / 2035 / 2045: 44% / 77% / 99%.** Break month: 10th percentile Dec 2029, median Mar 2031, 90th percentile Aug 2039.
+**Acceleration correction.** The forecast record shows actual debt growing faster than forecast: the 12 May 2026 table had FY2026 debt growth of 5.00% against an actual 6.73%, with actual debt 3.7 months ahead of the table's path at FYE2026 and 5.1 months ahead on 2026-12-04. The correction adds 1.74 pp of debt accrual a year on prior gross debt (calibrated so the May table would have matched FY2026), compounding with the debt curve; method, checks and limits are below. The uncorrected v4 is shown for comparison.
+
+- **P(break) by 2030 / 2035 / 2045 (corrected): 51% / 83% / 99%** (uncorrected 44% / 77% / 99%).
+- Break month, corrected: 10th percentile Jul 2029, median Dec 2030, 90th percentile Jul 2037 (uncorrected Dec 2029, Mar 2031, Aug 2039).
 - Test (all three, every later month through Sep 2050): interest plus mandatory outlays above receipts; effective rate above nominal receipts growth; I/R first and second differences positive.
-- Net I/R reaches 30% in FY2032 and 40% in FY2036 (median). On the original weekly identity (gross debt x average marketable rate), 30% in FY2028 and 40% in FY2033; gross debt passes $60 T in FY2033.
+- Net I/R reaches 30% in FY2031 and 40% in FY2035 (median; uncorrected FY2032 and FY2036). Gross debt passes $60 T in FY2032 (uncorrected FY2033).
 
-| FY | Net I/R % median (10th-90th) | Gross I/R % (secondary) | Old-identity I/R % | Avg marketable rate % | Deficit / receipts % median (10th-90th) |
-| --- | --- | --- | --- | --- | --- |
-| 2030 | 28.2 (25.6-32.5) | 33.2 | 36.1 | 4.52 | 50 (44-66) |
-| 2035 | 38.9 (29.7-58.5) | 43.3 | 47.7 | 5.15 | 67 (49-114) |
-| 2045 | 99.7 (51.6-318.0) | 103.8 | 118.6 | 8.09 | 143 (72-434) |
+| FY | Net I/R % corrected, median (10th-90th) | Net I/R % uncorrected | Gross I/R % corrected (secondary) | Gross debt $T corrected | Gross debt $T uncorrected | Avg marketable rate % corrected | Deficit / receipts % corrected |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2030 | 29.3 (26.6-33.7) | 28.2 | 35.3 | 54.6 | 51.3 | 4.57 | 51 (45-67) |
+| 2035 | 43.4 (33.3-65.1) | 38.9 | 50.5 | 83.8 | 73.5 | 5.39 | 72 (53-121) |
+| 2045 | 135.6 (71.2-417.6) | 99.7 | 149.3 | 231.4 | 179.7 | 9.32 | 178 (92-538) |
 
-Sensitivities (no feedback, low and high feedback, other real-rate anchors, no correlation, uncapped receipts) and backtests from FY2010, FY2015 and FY2019 are in `outputs/v4_cache/report.md`, with a reconciliation against the September-November 2026 weekly reports, the FRED edition and the template cases.
+![v4 corrected and uncorrected paths](Predictive_Hourglass_2026-12-07_v4_corrected_fan.png)
 
-![v4 fan chart](Predictive_Hourglass_2026-12-07_v4_fan.png)
+*Median and 10th-90th percentile bands of net I/R and gross debt, v4 uncorrected (blue) and acceleration-corrected (green).*
 
-*Median and percentile bands of net I/R across 4,000 paths (v4); grey dashed line = v3 median.*
+## Forecast record vs actual
+
+Actuals through 2026-12-04: Debt to the Penny $40.8077 T (first above $40 T on 2026-08-18); FY2026 receipts, net interest and I/R from OMB and the Monthly Treasury Statement (FY2026 preliminary). Error = actual minus forecast. Lead = months by which the actual debt is ahead of the forecast path (the forecast path reaches the actual value that many months later).
+
+**Harry's 12 May 2026 table vs actuals** ($ T; I/R in %)
+
+| FY | Revenue fc / act / err | Net interest fc / act / err | I/R fc / act / err (pp) | Gross debt fc / act / err | Debt as of |
+|---|---|---|---|---|---|
+| 2010 | 2.16 / 2.16 / +0.00 | 0.41 / 0.20 / -0.21 | 19.0 / 9.1 / -9.9 | 13.56 / 13.56 / +0.00 | 2010-09-30 |
+| 2020 | 3.42 / 3.42 / +0.00 | 0.35 / 0.35 / -0.00 | 10.0 / 10.1 / +0.1 | 27.75 / 27.75 / -0.00 | 2020-12-31 (calendar year end (matches 31 Dec)) |
+| 2025 | 5.24 / 5.24 / -0.00 | 0.97 / 0.97 / +0.00 | 19.0 / 18.5 / -0.5 | 37.62 / 37.64 / +0.02 | 2025-09-30 |
+| 2026 | 5.40 / 5.40 / +0.00 | 1.10 / 1.05 / -0.05 | 20.0 / 19.5 / -0.5 | 39.50 / 40.17 / +0.67 | 2026-09-30 |
+
+The 2010 interest value (0.41) is gross interest on the debt (net interest was 0.196); the 2020 debt value (27.75) is the 31 December 2020 level (FYE2020 was 26.945). Values are shown as transcribed.
+
+**Debt path check: each record's forecast path vs actual debt**
+
+| Record | Date | Actual at FYE2026 vs path: err / lead (months) | At first $40 T day (2026-08-18): path / err / lead | At latest (2026-12-04): path / actual / err / lead |
+|---|---|---|---|---|
+| Harry's 12 May 2026 table | 2026-05-12 | +0.67 / +3.7 | 39.27 / +0.77 / +4.5 | 39.88 / 40.81 / +0.92 / +5.1 |
+| v4 median, uncorrected (2026-12-07) | 2026-12-07 | +0.00 / +0.0 | - | 40.57 / 40.81 / +0.24 / +1.3 |
+| v4 median, acceleration-corrected (2026-12-07) | 2026-12-07 | +0.00 / +0.0 | - | 40.69 / 40.81 / +0.12 / +0.5 |
+| report 15 Sep 2026 | 2026-09-15 | - | - | 40.51 / 40.81 / +0.30 / +1.7 |
+| report 4 Oct 2026 | 2026-10-04 | - | - | 40.64 / 40.81 / +0.17 / +0.9 |
+| report 4 Nov 2026 | 2026-11-04 | - | - | 40.74 / 40.81 / +0.07 / +0.3 |
+| report 16 Nov 2026 | 2026-11-16 | - | - | 40.75 / 40.81 / +0.06 / +0.3 |
+| report 23 Nov 2026 | 2026-11-23 | - | - | 40.80 / 40.81 / +0.01 / +0.1 |
+
+The weekly reports are scored on the path they printed, starting from their own initialization debt, so their error is the shortfall in growth since that date. October to December carries seasonal deficits, so the short-window lead overstates the annual pace; the FYE2026 comparison (one full fiscal year) is the cleaner measure.
+
+**Weekly reports: FY2026 interest and I/R as printed vs actual** (printed on gross debt x rate; actual net interest is the headline, gross interest the secondary line)
+
+| Report | Printed interest | Actual net (error) | Actual gross | Printed I/R | Actual net I/R (error pp) |
+|---|---|---|---|---|---|
+| report 15 Sep 2026 | 1.39 | 1.052 (-0.34) | 1.360 | 25.2 | 19.5 (-5.7) |
+| report 4 Nov 2026 | 1.43 | 1.052 (-0.38) | 1.360 | 26.4 | 19.5 (-6.9) |
+| report 16 Nov 2026 | 1.45 | 1.052 (-0.40) | 1.360 | 26.4 | 19.5 (-6.9) |
+| report 23 Nov 2026 | 1.45 | 1.052 (-0.40) | 1.360 | 26.9 | 19.5 (-7.4) |
+
+![Forecast record vs actual](Predictive_Hourglass_2026-12-07_forecast_record.png)
+
+*Gross debt: actual (black), the 12 May 2026 table (red), the weekly reports (grey) and the v4 medians of this run.*
+
+## Acceleration correction: method, check and limits
+
+**Acceleration correction (method).** The May 2026 table forecast FY2026 debt growth of 5.00%; actual gross debt grew 6.73% (FYE2025 37.638 to FYE2026 40.172).
+The gap is 1.74 pp of debt growth, a debt lead of 3.7 months at FYE2026 (0.1 months at FYE2025, so the lead grew 3.6 months in one year, a time-warp factor of 1.30). Revenue and net interest in that table were close (see the table above); the miss is in debt.
+Where it comes from (FY2026, $ T): gross debt rose 2.53; the budget deficit was 1.99; other financing of public debt 0.27; trust-fund (intragovernmental) growth 0.28. A deficit-only path, as in v4 before this correction, misses the last two (1.44 pp of prior debt in FY2026; mean 1.46 pp FY2010-26, 1.95 pp last five years; spread of 5-year means 0.55 pp).
+
+**Correction term:** extra debt accrual each year = eps x prior-year gross debt, eps = 1.74 pp (calibrated on the May record) with a per-path normal spread of 0.55 pp, and a curvature term eps1 = 0.000 pp per year (the fitted slope of the accrual rate over FY2010-26 is -0.001 pp per year, t = -0.0, so it is not distinguishable from zero and is set to 0). 49% of the accrual goes to debt held by the public (bears interest and raises the term premium through debt/GDP), the rest to trust-fund holdings (FY2026 split). Because eps multiplies the prior debt, the added dollars compound and grow with the debt curve; they also feed back through interest and the term premium.
+
+**Does it make the past forecast match?** Applied to the May table's own growth path (printed growth + 1.74 pp a year): FYE2026 debt error +0.67 T before, +0.02 T after. Over the 143 days from 12 May 2026 to the latest value: mean absolute error 0.61 T before, 0.12 T after; at the latest date, error +0.92 T before, +0.15 T after (lead +5.1 months before, +0.6 after). The FYE2026 match is by construction; the later dates are a check, with October-December seasonal deficits in them.
+
+**v4 corrected vs uncorrected** (4,000 paths, same random draws; median, 10th-90th percentile)
+
+| Measure | v4 uncorrected | v4 corrected |
+|---|---|---|
+| P(break) by 2030 / 2035 / 2045 | 44% / 77% / 99% | **51% / 83% / 99%** |
+| Break month: 10th pct / median / 90th pct | Dec 2029 / Mar 2031 / Aug 2039 | **Jul 2029 / Dec 2030 / Jul 2037** |
+| Net I/R 30% / 40% / I > R (median year) | FY2032 / FY2036 / FY2046 | FY2031 / FY2035 / FY2043 |
+| Gross debt $60 T (median year) | FY2033 | FY2032 |
+
+| FY | Net I/R % uncorrected | Net I/R % corrected | Gross debt $T uncorrected | Gross debt $T corrected | Avg marketable rate % (U / C) | Corrected debt vs uncorrected path (months ahead) |
+|---|---|---|---|---|---|---|
+| 2027 | 21.5 (21.3-22.0) | 21.5 (21.3-22.0) | 42.44 (42.4-42.6) | 43.16 (42.9-43.5) | 3.94 / 3.94 | +3.4 |
+| 2028 | 24.3 (23.5-25.6) | 24.5 (23.7-25.8) | 45.05 (44.9-45.5) | 46.57 (45.9-47.2) | 4.26 / 4.27 | +6.3 |
+| 2030 | 28.2 (25.6-32.5) | 29.3 (26.6-33.7) | 51.28 (50.5-52.8) | 54.65 (53.0-56.6) | 4.52 / 4.57 | +11.2 |
+| 2033 | 33.7 (27.6-45.5) | 36.7 (30.0-49.3) | 63.26 (60.4-68.4) | 70.30 (66.0-76.2) | 4.85 / 4.99 | +16.9 |
+| 2035 | 38.9 (29.7-58.5) | 43.4 (33.3-65.1) | 73.50 (68.3-82.9) | 83.82 (76.6-94.5) | 5.15 / 5.39 | +21.0 |
+| 2045 | 99.7 (51.6-318.0) | 135.6 (71.2-417.6) | 179.72 (134.3-274.8) | 231.36 (173.4-350.0) | 8.09 / 9.32 | - |
+
+**Sensitivity of the correction** (4,000 paths each, same draws; median I/R and gross debt)
+
+| Variant | P(break) 2030 / 2035 / 2045 | Median break month | I/R 2030 / 2035 / 2045 | Gross debt 2030 / 2035 $T |
+|---|---|---|---|---|
+| none (uncorrected v4) | 44% / 77% / 99% | Mar 2031 | 28.2 / 38.9 / 99.7 | 51.3 / 73.5 |
+| half correction | 48% / 80% / 99% | Feb 2031 | 28.8 / 41.0 / 115.8 | 53.0 / 78.6 |
+| mechanical FY2026 only (non-deficit accrual) | 50% / 82% / 98% | Dec 2030 | 29.1 / 42.5 / 128.2 | 54.1 / 82.0 |
+| last-5-year mean accrual | 52% / 84% / 98% | Nov 2030 | 29.4 / 44.0 / 141.5 | 55.1 / 85.2 |
+| all extra accrual added to public debt (interest-bearing) | 56% / 88% / 97% | Sep 2030 | 30.5 / 48.8 / 186.7 | 54.8 / 85.3 |
+| all extra accrual in trust funds (no net interest) | 44% / 77% / 99% | Mar 2031 | 28.2 / 38.9 / 99.7 | 54.5 / 82.4 |
+| no per-path spread | 51% / 83% / 98% | Dec 2030 | 29.3 / 43.5 / 135.8 | 54.5 / 83.5 |
+| fitted slope of the accrual rate included | 51% / 83% / 99% | Dec 2030 | 29.3 / 43.3 / 135.4 | 54.6 / 83.8 |
+
+**Limits.** (1) The calibration rests on one fiscal year of a single forecast (FY2026 of the May table); FY2027 and later values in the table cannot be scored yet. Each weekly run archives its own v4 record and scores it as actuals arrive, so the calibration can be re-estimated. (2) The mechanical decomposition (history of debt growth minus deficit) supports a standing accrual of about 1.4 to 2.0 pp of prior debt a year, but the series is noisy (FY2020 and FY2021 offset) and shows no trend, so the model compounds a constant rate rather than a rising one; any further acceleration comes from the deficit and rate feedback already in v4. (3) The record gap (1.74 pp) includes 0.30 pp of deficit shortfall in the May table that v4, which starts from the actual FY2026 deficit, does not repeat; half-size and mechanical-only variants are shown above. (4) v4's own backtests over-predicted interest from the FY2015 and FY2019 origins, the opposite sign to the debt miss; the correction touches debt accrual, not the rate path. (5) The Oct-Dec weekly-report comparisons are short and seasonal. (6) No policy change, recession or change in Treasury financing is modelled.
+
+![v4 fan chart (uncorrected)](Predictive_Hourglass_2026-12-07_v4_fan.png)
+
+*Median and percentile bands of net I/R across 4,000 paths, uncorrected v4; grey dashed line = v3 median.*
+
+Sensitivities of the uncorrected model (no feedback, low and high feedback, other real-rate anchors, no correlation, uncapped receipts) and backtests from FY2010, FY2015 and FY2019 are in `outputs/v4_cache/report.md`, with a reconciliation against the September-November 2026 weekly reports, the FRED edition and the template cases.
 
 
 ## Sensitivity: v3 inflation and rollover model (superseded by v4 for the forecast)

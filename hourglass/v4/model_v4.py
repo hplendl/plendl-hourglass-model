@@ -67,7 +67,7 @@ def draw(c, n, rng, fixed=False):
 def simulate(c, n, rng, fixed=False):
     T, i = c["T"], c["T_idx"]; nY = YEND - 2000 + 1; s = c["s"]
     pis, gR, gY, rho, gM, gD = draw(c, n, rng, fixed)
-    K = ("R", "NI", "M", "DI", "Dp", "GAS", "rm", "r", "g", "pi", "GDP", "m", "TP")
+    K = ("R", "NI", "M", "DI", "Dp", "GAS", "rm", "r", "g", "pi", "GDP", "m", "TP", "IG")
     A = {k: np.zeros((n, nY)) for k in K}
     for k, a in (("R", H["R"]), ("NI", H["NI"]), ("M", H["M"]), ("DI", H["DISC"])): A[k][:, :i + 1] = a[:i + 1]
     A["Dp"][:, :i + 1] = [DPUB[y] for y in range(2000, T + 1)]; A["GDP"][:, :i + 1] = [GDP_FY[y] / 1000 for y in range(2000, T + 1)]
@@ -76,6 +76,10 @@ def simulate(c, n, rng, fixed=False):
     A["g"][:, 1:i + 1] = (H["R"][1:i + 1] / H["R"][:i] - 1) * 100; A["pi"][:, :i + 1] = PI[:i + 1] * 100
     A["GAS"][:, :i + 1] = (H["GROSS"] - H["NI"])[:i + 1]; A["m"][:, :i + 1] = np.nan
     rm0 = np.full(n, c["rmT"]); rg = np.full(n, c["rgT"]); deficit = np.full(n, c["defT"]); IG = IG26 if T == 2026 else 0.0
+    IGt = np.full(n, IG); A["IG"][:, :i + 1] = IG26
+    # acceleration correction (accel.py): extra debt accrual = (eps0 + eps1 * years) % of prior gross debt, plus a persistent per-path draw; 0 = uncorrected v4
+    eps0, eps1, pub = c.get("eps0", 0.0), c.get("eps1", 0.0), c.get("pub_share", 0.5)
+    epsn = np.random.default_rng(c.get("eps_seed", 77)).normal(0, c.get("eps_sig", 0.0), n) if eps0 != 0 else np.zeros(n)
     for t in range(T + 1, YEND + 1):
         j = t - 2000; h = t - T
         pi_t = pis + (c["piT"] - pis) * 0.6 ** h; pibar = (pi_t + A["pi"][:, j - 1] / 100 + A["pi"][:, j - 2] / 100) / 3
@@ -88,14 +92,17 @@ def simulate(c, n, rng, fixed=False):
         Dp0 = A["Dp"][:, j - 1]; nb = np.clip(deficit / Dp0, 0, 0.6)
         rm_new = ((1 - s) * rm0 + (s + nb) * m_t) / (1 + nb)
         NI = c["kappa"] * 0.5 * (rm0 + rm_new) / 100 * Dp0
-        deficit = NI + M + DI - R; Dp = np.clip(Dp0 + deficit, 0.1, 1e4)
+        deficit = NI + M + DI - R
+        ex = (eps0 + eps1 * h + epsn) / 100 * (Dp0 + IGt) if eps0 != 0 else 0.0
+        Dp = np.clip(Dp0 + deficit + pub * ex, 0.1, 1e4); IGt = IGt + (1 - pub) * ex
         rg = (1 - M3.S_GAS) * rg + M3.S_GAS * m_t
         A["R"][:, j], A["NI"][:, j], A["M"][:, j], A["DI"][:, j], A["Dp"][:, j] = R, NI, M, DI, Dp
-        A["GAS"][:, j], A["rm"][:, j], A["pi"][:, j], A["m"][:, j], A["TP"][:, j] = rg / 100 * IG, rm_new, pi_t * 100, m_t, tp
+        A["GAS"][:, j], A["rm"][:, j], A["pi"][:, j], A["m"][:, j], A["TP"][:, j] = rg / 100 * IGt, rm_new, pi_t * 100, m_t, tp
+        A["IG"][:, j] = IGt
         A["GDP"][:, j] = A["GDP"][:, j - 1] * (1 + pi_t) * (1 + gY)
         A["r"][:, j] = NI / Dp0 * 100; A["g"][:, j] = (R / A["R"][:, j - 1] - 1) * 100; rm0 = rm_new
     A["IR"] = A["NI"] / A["R"] * 100; A["IRg"] = (A["NI"] + A["GAS"]) / A["R"] * 100
-    A["IRold"] = (A["Dp"] + IG26) * A["rm"] / 100 / A["R"] * 100       # old-model identity: gross debt x avg marketable rate
+    A["IRold"] = (A["Dp"] + A["IG"]) * A["rm"] / 100 / A["R"] * 100       # old-model identity: gross debt x avg marketable rate
     A["def"] = A["NI"] + A["M"] + A["DI"] - A["R"]; A["prim"] = A["M"] + A["DI"] - A["R"]
     A["_p"] = dict(pi_star=pis * 100, g_real=gR * 100, g_gdp=gY * 100, rho_star=rho, gM=gM * 100)
     return A
@@ -109,7 +116,7 @@ def first_cross(IR, lv):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(20261207); c = calib(2026)
-    res = dict(run="2026-12-07", coeffs=dict(beta_debt_pp_per_pp=BETA_D, beta_deficit_pp_per_pp=BETA_S, lambda_rate_growth=LAMBDA),
+    res = dict(run=os.environ.get("HG_RUN_DATE", "2026-12-07"), coeffs=dict(beta_debt_pp_per_pp=BETA_D, beta_deficit_pp_per_pp=BETA_S, lambda_rate_growth=LAMBDA),
                calib={k: (float(v) if np.isscalar(v) and not isinstance(v, (str, bool)) else (v if isinstance(v, (str, bool, tuple)) else None))
                       for k, v in c.items() if k not in ("pi_hist", "g_hist", "rho_hist", "gy_hist")})
     A = simulate(c, N, rng); B, Mo, tb = summarize(A, "base"); res["base"] = B
